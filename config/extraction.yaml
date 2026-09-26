@@ -1,0 +1,9 @@
+seed: 42
+sample_rate: 16000
+device: cuda
+models:
+  wav2vec2: facebook/wav2vec2-base-960h
+  hubert: facebook/hubert-large-ls960-ft
+egemaps:
+  prosody_keywords: [F0, loudness, VoicedSegment, UnvoicedSegment, PeaksPerSec, Level]
+  voice_quality_keywords: [jitter, shimmer, HNR, F1, F2, F3, alphaRatio, hammarberg, slope, mfcc, flux]

@@ -1,0 +1,31 @@
+selections:
+  - level: Level 3
+    label: MCI (Binary)
+    results: classification
+    target: binary_mci
+    task_type: classification
+    metric: outer_test_bal_acc
+  - level: Level 3
+    label: CERAD+ (Binary)
+    results: classification
+    target: cerad_total_score_chandler_binary_clinical
+    task_type: classification
+    metric: outer_test_bal_acc
+  - level: Level 3
+    label: CERAD+ (Total)
+    results: regression
+    target: cerad_total_score_chandler
+    task_type: regression
+    metric: outer_test_pearson_r
+  - level: Level 2
+    label: LAN
+    results: regression
+    target: domain_language
+    task_type: regression
+    metric: outer_test_pearson_r
+  - level: Level 1
+    label: PF
+    results: level1
+    target: phonemfl
+    task_type: regression
+    metric: outer_test_pearson_r

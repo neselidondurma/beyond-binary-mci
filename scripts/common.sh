@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="${REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONWARNINGS="${PYTHONWARNINGS:-ignore}"
+CONFIG_DIR="${CONFIG_DIR:-$ROOT/config}"
+DATA_DIR="${DATA_DIR:-$ROOT/data}"
+OUTPUT_DIR="${OUTPUT_DIR:-$ROOT/outputs}"
+REGISTRY="${REGISTRY:-$DATA_DIR/registry.xlsx}"
+QC_KEYS="${QC_KEYS:-$DATA_DIR/qc_passed_sessions.csv}"
+AUDIO_DIR="${AUDIO_DIR:-$DATA_DIR/audio}"
+DIARIZATION_DIR="${DIARIZATION_DIR:-$DATA_DIR/diarization_reference}"
+METADATA_DIR="$OUTPUT_DIR/metadata"
+PROCESSED_DIR="$OUTPUT_DIR/processed_audio"
+SHARD_DIR="$OUTPUT_DIR/feature_shards"
+FEATURE_DIR="$OUTPUT_DIR/features"
+RESULTS_DIR="$OUTPUT_DIR/results"
+FIGURE_DIR="$OUTPUT_DIR/figures"
+TASKS=(MiniMentalStatus RecognizeWordList BostonNamingTest RecallWordList VerbalFluency PhonematicFluency)
+cd "$ROOT"

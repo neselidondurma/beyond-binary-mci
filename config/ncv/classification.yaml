@@ -1,0 +1,9 @@
+task_type: classification
+tasks: [MiniMentalStatus, RecognizeWordList, BostonNamingTest, RecallWordList, VerbalFluency, PhonematicFluency]
+targets: [binary_mci, cerad_total_score_chandler_binary_clinical]
+feature_sets: [egemaps_prosody, egemaps_voice_quality, egemaps_all, wav2vec2, hubert]
+models: [logreg, svm, xgboost]
+pca_components: [null, 0.8, 0.9, 0.95, 0.99]
+scaling: standard
+outer: 5
+inner: 3

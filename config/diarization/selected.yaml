@@ -1,0 +1,11 @@
+accoustic_prep:
+  hp_cutoff: [100]
+  order: [6]
+denoising:
+  prop_decrease: [0.3]
+diarization:
+  heuristics: [composite]
+  min_duration_off: [2.0]
+  threshold: [0.98]
+  min_cluster_size: [2]
+  num_speakers: [2]

@@ -1,0 +1,84 @@
+models:
+- level: Level 3
+  label: MCI (Binary)
+  target: binary_mci
+  task_type: classification
+  metric: outer_test_bal_acc
+  task: MiniMentalStatus
+  feature: egemaps_all
+  model: SVM
+  params:
+    model__C: 0.01
+    model__class_weight: balanced
+    model__gamma: scale
+    model__kernel: linear
+    model__probability: true
+    model__random_state: 42
+    pca__n_components: null
+  ncv_mean: 0.6162878326833704
+  ncv_std: 0.06659060499065833
+  n_folds_with_params: 1
+- level: Level 3
+  label: CERAD+ (Binary)
+  target: cerad_total_score_chandler_binary_clinical
+  task_type: classification
+  metric: outer_test_bal_acc
+  task: RecallWordList
+  feature: hubert
+  model: LogReg
+  params:
+    model__C: 0.01
+    model__class_weight: balanced
+    model__penalty: l2
+    model__solver: lbfgs
+    pca__n_components: 0.99
+  ncv_mean: 0.6958374958374958
+  ncv_std: 0.007973051858391958
+  n_folds_with_params: 1
+- level: Level 3
+  label: CERAD+ (Total)
+  target: cerad_total_score_chandler
+  task_type: regression
+  metric: outer_test_pearson_r
+  task: RecallWordList
+  feature: hubert
+  model: Ridge
+  params:
+    model__alpha: 100.0
+    model__solver: auto
+    pca__n_components: 0.9
+  ncv_mean: 0.584919822890594
+  ncv_std: 0.07081057312889404
+  n_folds_with_params: 5
+- level: Level 2
+  label: LAN
+  target: domain_language
+  task_type: regression
+  metric: outer_test_pearson_r
+  task: PhonematicFluency
+  feature: hubert
+  model: Ridge
+  params:
+    model__alpha: 100.0
+    model__solver: auto
+    pca__n_components: 0.9
+  ncv_mean: 0.703298982775806
+  ncv_std: 0.029214421443979344
+  n_folds_with_params: 2
+- level: Level 1
+  label: PF
+  target: phonemfl
+  task_type: regression
+  metric: outer_test_pearson_r
+  task: PhonematicFluency
+  feature: hubert
+  model: SVR
+  params:
+    model__C: 0.01
+    model__epsilon: 0.5
+    model__gamma: scale
+    model__kernel: linear
+    pca__n_components: null
+  ncv_mean: 0.8474899629191999
+  ncv_std: 0.021788428041201607
+  n_folds_with_params: 2

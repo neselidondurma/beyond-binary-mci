@@ -105,3 +105,7 @@ Any single step can also be run on its own, e.g. `bash scripts/07_nested_cv.sh`.
 | `outputs/results/selected_models.yaml` | Hold-out model configurations |
 | `outputs/results/ncv/` | Fold-level nested cross-validation results |
 | `outputs/results/holdout/` | Hold-out metrics, predictions and SVM coefficients |
+
+## License
+
+MIT, see `LICENSE`.
